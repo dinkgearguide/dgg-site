@@ -24,7 +24,7 @@ Contact: info@dinkgearguide.com
 
 ## Product Catalog
 
-The product catalog is static and manually edited. Product pages use generic beginner-friendly product names and price tiers rather than live prices. Affiliate buttons are inactive until affiliate links are approved and added.
+The product catalog is static and manually edited. Product pages use generic beginner-friendly product names and price tiers rather than live prices. Product guidance is available independently of retailer partnerships. Purchase links are shown only when approved affiliate links are available.
 
 See the fuller AI-readable catalog at:
 
@@ -33,7 +33,6 @@ See the fuller AI-readable catalog at:
 ## Compliance Notes
 
 - This site may contain affiliate links when links are active.
-- As an Amazon Associate I earn from qualifying purchases.
 - The site does not publish fake reviews or fake star ratings.
 - The site does not claim personal testing unless a product is explicitly marked as personally tested.
 - The site does not make medical, injury-prevention, legal, or financial claims.
