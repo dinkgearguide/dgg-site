@@ -27,11 +27,7 @@ Edit products in:
 src/data/products.ts
 ```
 
-Replace placeholder affiliate URLs:
-
-```text
-#replace-with-affiliate-link
-```
+Add approved, verified affiliate URLs and their networks to `affiliateBySlug`. Leave the entry absent while no retailer link is available; the editorial guidance stays visible.
 
 ## Images
 
@@ -49,7 +45,7 @@ Use owner-provided or properly licensed replacement images.
 - The live sitemap should be available at `https://dinkgearguide.com/sitemap.xml`.
 - The live robots file should be available at `https://dinkgearguide.com/robots.txt`.
 - Submit the sitemap in Google Search Console after deployment.
-- Placeholder products with missing affiliate links should remain noindex and should not appear in the sitemap.
+- Only curated product pages with substantive guidance should be indexed and appear in the sitemap, regardless of affiliate availability.
 - Affiliate links should use `rel="sponsored nofollow noopener noreferrer"`.
 - Do not use fake reviews, fake ratings, or fake pricing schema.
 
@@ -83,7 +79,7 @@ DNS:
 
 ## Launch Checklist
 
-- Replace affiliate links
+- Add approved affiliate links when available
 - Review legal pages
 - Replace placeholder images
 - Configure GitHub Pages source
