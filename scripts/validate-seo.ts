@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { guides } from "../src/data/guides";
 import { products } from "../src/data/products";
 import { siteConfig } from "../src/lib/site";
-import { absoluteUrl, isPlaceholderAffiliateUrl, isProductIndexable } from "../src/lib/seo";
+import { absoluteUrl, isProductIndexable } from "../src/lib/seo";
 
 function fail(message: string): never {
   throw new Error(`SEO validation failed: ${message}`);
@@ -53,12 +53,17 @@ for (const product of products) {
   if (!product.slug) fail(`product is missing a slug: ${product.name}`);
 
   const productUrl = absoluteUrl(`/gear/${product.slug}/`);
-  if (isPlaceholderAffiliateUrl(product.affiliateUrl) && sitemapUrlSet.has(productUrl)) {
-    fail(`placeholder affiliate product appears in sitemap: ${product.slug}`);
+  if (isProductIndexable(product) !== sitemapUrlSet.has(productUrl)) {
+    fail(`product sitemap eligibility does not match editorial readiness: ${product.slug}`);
   }
-
-  if (isProductIndexable(product) && isPlaceholderAffiliateUrl(product.affiliateUrl)) {
-    fail(`indexable product has a placeholder affiliate URL: ${product.slug}`);
+  if (product.affiliateUrl) {
+    const url = new URL(product.affiliateUrl);
+    if (url.protocol !== "https:" || !product.affiliateNetwork.trim()) {
+      fail(`affiliate link must use HTTPS and name its approved network: ${product.slug}`);
+    }
+    if (/(^|\.)(amazon\.[a-z.]+|amzn\.to|amzn\.com|a\.co)$/i.test(url.hostname)) {
+      fail(`closed Amazon program link must not be published: ${product.slug}`);
+    }
   }
 }
 
