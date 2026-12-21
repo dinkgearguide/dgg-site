@@ -24,14 +24,12 @@ export function isPlaceholderAffiliateUrl(url?: string): boolean {
 
 export function isProductIndexable(product: Product): boolean {
   if (product.seoIndexable === false) return false;
-  if (isPlaceholderAffiliateUrl(product.affiliateUrl)) return false;
   return Boolean(
     product.name.trim() &&
       product.slug.trim() &&
       product.shortDescription.trim() &&
       product.longDescription.trim() &&
-      product.category.trim() &&
-      !isPlaceholderAffiliateUrl(product.affiliateUrl)
+      product.category.trim()
   );
 }
 

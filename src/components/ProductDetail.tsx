@@ -3,6 +3,7 @@ import type { Product } from "@/types/product";
 import { AffiliateButton } from "@/components/AffiliateButton";
 import { DecisionFrameworkCallout } from "@/components/DecisionFrameworkCallout";
 import { RelatedProducts } from "@/components/RelatedProducts";
+import { isPlaceholderAffiliateUrl } from "@/lib/seo";
 
 export function ProductDetail({ product }: { product: Product }) {
   return (
@@ -20,10 +21,14 @@ export function ProductDetail({ product }: { product: Product }) {
         <div className="mt-6">
           <DecisionFrameworkCallout />
         </div>
-        <div className="mt-6 rounded-lg border border-emerald-100 bg-emerald-50 p-4 text-sm text-emerald-950">
-          Disclosure: Product links may be affiliate links when active. If you buy through an affiliate link, I may earn a commission at no extra cost to you.
-        </div>
-        <div className="mt-5"><AffiliateButton product={product} /></div>
+        {!isPlaceholderAffiliateUrl(product.affiliateUrl) && (
+          <div className="mt-6 space-y-5">
+            <div className="rounded-lg border border-emerald-100 bg-emerald-50 p-4 text-sm text-emerald-950">
+              Disclosure: If you buy through this affiliate link, I may earn a commission at no extra cost to you.
+            </div>
+            <AffiliateButton product={product} />
+          </div>
+        )}
       </div>
       <div className="lg:col-span-2">
         <Info title="Features" items={product.features} />
