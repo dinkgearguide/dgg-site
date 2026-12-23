@@ -53,6 +53,15 @@ export default async function GuidePage({ params }: GuidePageProps) {
               </ul>
             ) : null}
             {section.table ? <ChecklistTable headers={section.table.headers} rows={section.table.rows} /> : null}
+            {section.sourceLinks?.length ? (
+              <ul className="mt-4 space-y-2 text-sm">
+                {section.sourceLinks.map((source) => (
+                  <li key={source.href}>
+                    <a href={source.href} className="font-bold text-court underline focus:outline-none focus:ring-4 focus:ring-emerald-200">{source.label}</a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </section>
         ))}
       </div>
