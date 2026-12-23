@@ -1,6 +1,7 @@
 export type GuideSection = {
   title: string;
   paragraphs?: string[];
+  sourceLinks?: Array<{ label: string; href: string }>;
   checklist?: string[];
   table?: {
     headers: string[];
@@ -193,7 +194,7 @@ export const guides: Guide[] = [
     description: "A beginner-friendly guide to choosing your first pickleball paddle based on weight, grip size, control, comfort, and price tier.",
     category: "Paddles",
     readingTime: "8 min read",
-    lastReviewedAt: reviewed,
+    lastReviewedAt: "2026-12-22",
     intro: "Your first pickleball paddle should help you make consistent contact and feel comfortable through a full game. Beginners should prioritize manageable weight, comfortable grip size, control, and a reasonable price tier before chasing advanced spin or power claims. If tournaments are possible, verify approval before buying.",
     sections: [
       {
@@ -214,7 +215,14 @@ export const guides: Guide[] = [
       },
       {
         title: "Tournament note",
-        paragraphs: ["If you plan to play in sanctioned tournaments, verify that your paddle is approved by the relevant governing body before buying. Do not rely only on product page wording if approval matters to you."]
+        paragraphs: [
+          "If you are just trying pickleball, borrow or rent a comfortable paddle first. If you plan to enter a sanctioned event, verify your paddle before buying: match the brand and exact model name or number printed on the paddle to the event's current approved equipment list. Do not rely on a brand name, a retailer's claim, or a product photo alone.",
+          "Pickleball Canada directs players to the USA Pickleball equipment list for sanctioned events. Check the event's rules and confirm your exact paddle's approval again before playing, especially if it is used or modified. Being listed does not make a damaged or non-compliant paddle legal."
+        ],
+        sourceLinks: [
+          { label: "USA Pickleball approved paddle list", href: "https://equipment.usapickleball.org/paddle-list/" },
+          { label: "Pickleball Canada tournament and equipment guidance", href: "https://pickleballcanada.org/events/tournaments-events/" }
+        ]
       }
     ],
     relatedGuideSlugs: ["pickleball-starter-set-vs-single-paddle", "what-pickleball-gear-can-beginners-skip", "what-to-buy-before-your-first-pickleball-game"],
